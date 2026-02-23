@@ -1,12 +1,17 @@
 import express from "express"
 import cors from "cors"
 import pool from "./db.js"
+import gameRoutes from "./routes/gameRoutes.js"
 
 const app = express()
 const PORT = process.env.PORT || 3000
 
+// Middlewares
 app.use(cors())
 app.use(express.json())
+
+// Routes
+app.use("/api/games", gameRoutes)
 
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to Test PostgreSQL API" })
